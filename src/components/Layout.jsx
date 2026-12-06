@@ -8,6 +8,7 @@ export default function Layout() {
       <aside className="sidebar">
         <div className="sidebar-brand">Admin Panel</div>
         <nav className="sidebar-nav">
+          <NavLink to="/sections">Website sections</NavLink>
           <NavLink to="/articles" className={({ isActive }) => (isActive ? 'active' : '')}>
             Articles
           </NavLink>
@@ -39,7 +40,7 @@ export default function Layout() {
             PSA Records
           </NavLink>
           <NavLink to="/upcoming" className={({ isActive }) => (isActive ? 'active' : '')}>
-            Upcoming
+            Tournaments
           </NavLink>
           <NavLink to="/coach-club" className={({ isActive }) => (isActive ? 'active' : '')}>
             Coach &amp; Club

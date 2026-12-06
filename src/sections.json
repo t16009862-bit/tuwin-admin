@@ -1,0 +1,42 @@
+{
+  "Introduction": {
+    "Banner": "READY TO COMPETE",
+    "Tagline": "Sri Lanka • Squash • Elite Performance",
+    "Role": "International Squash Player",
+    "Tour": "PSA Touring Professional",
+    "News": "Recent Updates"
+  },
+  "Recognition": {
+    "Heading": "Impact Beyond Competition",
+    "Date": "Official recognition · 2 November 2026",
+    "Subtitle": "Sri Lanka Squash Recognition",
+    "Title": "Bringing Winged Falcon to the Colombo Junior Squash Championship",
+    "Description": "Recognized by Sri Lanka Squash for coordinating the partnership with Winged Falcon as the Official Racket Sponsor of the Colombo Junior Squash Championship 2026. The partnership added value to the tournament, supported the recognition of young athletes, and established a foundation for future tournaments and development initiatives.",
+    "LetterURL": "/official-letter",
+    "CoverageURL": "https://www.dailymirror.lk/breaking-news/Junior-Open-Squash-Championship-concludes-with-176-players-from-nine-countries/108-353823",
+    "Issuer": "Sri Lanka Squash",
+    "Signatory": "Group Captain Eranda Geeganage · President",
+    "PhotoURL": "/winged-falcon-racket-handover.jpg",
+    "Caption": "Tuwin Herath with Winged Falcon rackets at Diamond Squash",
+    "Championship": "Colombo Junior Squash Championship 2026",
+    "Dates": "24–28 October 2026",
+    "Venue": "Rathmalana Air Force Base Squash Complex"
+  },
+  "Podiums": [
+    {
+      "Event": "START Squash PSA Satellite",
+      "Location": "Mokashi, India · November 2026",
+      "Result": "3rd place"
+    },
+    {
+      "Event": "China Squash Tour S5",
+      "Location": "Shanghai, China · December 2025",
+      "Result": "3rd place"
+    },
+    {
+      "Event": "QSF 3 PSA Satellite",
+      "Location": "Doha, Qatar · March 2025",
+      "Result": "3rd place"
+    }
+  ]
+}

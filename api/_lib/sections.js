@@ -1,0 +1,75 @@
+const defaults = require("../../src/sections.json");
+const { requireAdmin } = require("./auth");
+const { getSheetsClient, SHEET_ID: spreadsheetId } = require("./sheetsClient");
+const title = "WebsiteSections";
+module.exports = async function sections(req, res) {
+  if (!requireAdmin(req, res)) return;
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    const sheets = getSheetsClient().spreadsheets;
+    const meta = await sheets.get({
+      spreadsheetId,
+      fields: "sheets.properties.title",
+    });
+    const exists = meta.data.sheets.some((s) => s.properties.title === title);
+    const range = title + "!A:C";
+    const rows = exists
+      ? (await sheets.values.get({ spreadsheetId, range })).data.values || []
+      : [];
+    if (rows.length && (rows[0][0] !== "Section" || rows[0][1] !== "Value"))
+      throw Error("Unexpected sheet format");
+    const data = { ...defaults };
+    for (const [key, value] of rows.slice(1))
+      if (Object.hasOwn(defaults, key)) data[key] = JSON.parse(value);
+    if (req.method === "GET") return res.json(data);
+    if (req.method !== "PUT") return res.status(405).end();
+    const { section, value, previous } = req.body || {};
+    if (!Object.hasOwn(defaults, section))
+      return res.status(400).json({ error: "Unknown section" });
+    if (JSON.stringify(previous) !== JSON.stringify(data[section]))
+      return res
+        .status(409)
+        .json({ error: "This section changed. Reload before saving." });
+    const list = section === "Podiums";
+    const fields = Object.keys(list ? defaults.Podiums[0] : defaults[section]);
+    const items = list ? value : [value];
+    if (
+      !Array.isArray(items) ||
+      !items.every((item) =>
+        fields.every(
+          (k) =>
+            typeof item?.[k] === "string" &&
+            item[k].trim() &&
+            (!k.endsWith("URL") ||
+              /^(https:\/\/[^/\s]+|\/[a-zA-Z0-9_-])/.test(item[k])),
+        ),
+      )
+    )
+      return res
+        .status(400)
+        .json({
+          error: "Fill all fields and use HTTPS or local website links.",
+        });
+    if (!exists)
+      await sheets.batchUpdate({
+        spreadsheetId,
+        requestBody: { requests: [{ addSheet: { properties: { title } } }] },
+      });
+    const values = [[section, JSON.stringify(value), new Date().toISOString()]];
+    if (!rows.length) values.unshift(["Section", "Value", "Saved"]);
+    await sheets.values.append({
+      spreadsheetId,
+      range,
+      valueInputOption: "RAW",
+      requestBody: { values },
+    });
+    return res.json({ ok: true });
+  } catch {
+    return res
+      .status(500)
+      .json({
+        error:
+          "Could not access website sections. Reload to check the saved version.",
+      });
+  }
+};
