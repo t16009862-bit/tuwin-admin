@@ -29,7 +29,30 @@ module.exports = async function handler(req, res) {
         valueInputOption: 'RAW',
         requestBody: { values: [rowToValues(req.body)] },
       });
-      return res.status(201).json({ ok: true });
+      let newsletter = 'skipped';
+      if (req.body.emailSubscribers === true && process.env.NEWSLETTER_PUBLISH_SECRET) {
+        newsletter = 'unconfirmed';
+        try {
+          const response = await fetch('https://tuwinh.com/api/newsletter', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${process.env.NEWSLETTER_PUBLISH_SECRET}`,
+            },
+            body: JSON.stringify({
+              action: 'publish', title: req.body.title, description: req.body.description,
+              slug: req.body.article_slug,
+            }),
+            signal: AbortSignal.timeout(7000),
+          });
+          if (response.ok) newsletter = 'queued';
+        } catch {
+          // Article is already saved. Report the email status separately.
+        }
+      } else if (req.body.emailSubscribers === true) {
+        newsletter = 'unavailable';
+      }
+      return res.status(201).json({ ok: true, newsletter });
     }
 
     if (req.method === 'PUT') {

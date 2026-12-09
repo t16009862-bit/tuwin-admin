@@ -18,7 +18,8 @@ function slugify(value) {
   return value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 110);
 }
 
-function ArticleForm({ initial, onCancel, onSave }) {
+function ArticleForm({ initial, onCancel, onSave, isNew = false }) {
+  const [emailSubscribers, setEmailSubscribers] = useState(true);
   const [form, setForm] = useState(initial);
   const [isNewspaper, setIsNewspaper] = useState(Boolean(initial.newspaper || initial.article_slug));
   const [uploading, setUploading] = useState(null);
@@ -55,7 +56,7 @@ function ArticleForm({ initial, onCancel, onSave }) {
     setSaving(true);
     setError('');
     try {
-      const next = { ...form };
+      const next = { ...form, emailSubscribers: isNew && emailSubscribers };
       if (isNewspaper) {
         if (!next.image_url) throw new Error('Upload the newspaper image before publishing.');
         next.article_slug = next.article_slug || slugify(`${next.date}-${next.source}-${next.title}`);
@@ -75,6 +76,14 @@ function ArticleForm({ initial, onCancel, onSave }) {
   return (
     <form onSubmit={handleSubmit}>
       {error && <div className="banner-error">{error}</div>}
+      {isNew && (
+        <div className="form-field">
+          <label>
+            <input type="checkbox" checked={emailSubscribers} onChange={(event) => setEmailSubscribers(event.target.checked)} />
+            Email subscribers when this article is published
+          </label>
+        </div>
+      )}
       <div className="form-field">
         <label>
           <input
@@ -182,9 +191,14 @@ export default function ArticlesPage() {
   }, []);
 
   const handleAdd = async (form) => {
-    await addArticle(form);
+    const result = await addArticle(form);
     setModalMode(null);
     await load();
+    if (result.newsletter === 'unavailable') {
+      setError('Article published. Newsletter delivery is not configured.');
+    } else if (result.newsletter === 'unconfirmed') {
+      setError('Article published. Check the email dashboard to confirm delivery before trying again.');
+    }
   };
 
   const handleEdit = async (form) => {
@@ -275,12 +289,13 @@ export default function ArticlesPage() {
 
       {modalMode === 'add' && (
         <Modal title="Add Article" onClose={() => setModalMode(null)}>
-          <ArticleForm initial={EMPTY_FORM} onCancel={() => setModalMode(null)} onSave={handleAdd} />
+          <ArticleForm isNew initial={EMPTY_FORM} onCancel={() => setModalMode(null)} onSave={handleAdd} />
         </Modal>
       )}
       {modalMode === 'add-newspaper' && (
         <Modal title="Add Newspaper Clipping" onClose={() => setModalMode(null)}>
           <ArticleForm
+            isNew
             initial={{ ...EMPTY_FORM, newspaper: true, category: 'Recent Update', link_text: 'View Newspaper' }}
             onCancel={() => setModalMode(null)}
             onSave={handleAdd}
