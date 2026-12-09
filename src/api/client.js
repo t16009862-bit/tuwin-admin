@@ -227,3 +227,6 @@ export async function uploadToCloudinary(file, onProgress, folder = 'gallery', r
 
 export const uploadDocumentToCloudinary = (file, onProgress, folder = 'press-kit') =>
   uploadToCloudinary(file, onProgress, folder, 'auto');
+
+export const replaceLetterhead = (file,password) =>
+  request('/api/letterhead',{method:'POST',body:JSON.stringify({file,password})});

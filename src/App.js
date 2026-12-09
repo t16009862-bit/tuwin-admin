@@ -1,3 +1,4 @@
+import Letterhead from './pages/Letterhead';
 import Sections from './pages/Sections';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
@@ -30,6 +31,7 @@ function App() {
           <Route element={<Layout />}>
             <Route index element={<Navigate to="/sections" replace />} />
             <Route path="/sections" element={<Sections />} />
+            <Route path="/letterhead" element={<Letterhead />} />
             <Route path="/articles" element={<ArticlesPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/bio" element={<BioPage />} />

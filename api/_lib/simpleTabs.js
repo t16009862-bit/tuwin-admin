@@ -46,6 +46,7 @@ async function profilePhotoHandler(req, res) {
 // (api/[tab].js) to stay under the Hobby plan's 12-function limit. Each key
 // here is the URL segment used at /api/<key>.
 const TABS = {
+  letterhead: require('./letterhead'),
   sections: require('./sections'),
   'press-kit': pressKitHandler,
   'profile-photo': profilePhotoHandler,

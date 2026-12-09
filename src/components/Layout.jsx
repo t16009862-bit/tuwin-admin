@@ -9,6 +9,7 @@ export default function Layout() {
         <div className="sidebar-brand">Admin Panel</div>
         <nav className="sidebar-nav">
           <NavLink to="/sections">Website sections</NavLink>
+          <NavLink to="/letterhead">Official Letterhead</NavLink>
           <NavLink to="/articles" className={({ isActive }) => (isActive ? 'active' : '')}>
             Articles
           </NavLink>

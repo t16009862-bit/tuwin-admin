@@ -68,6 +68,7 @@ export default function Sections() {
   return (
     <div style={{ maxWidth: 900 }}>
       <h1>Website sections</h1>
+      <Link to="/letterhead">Official Letterhead · Replace or download PDF</Link>
       <p>Choose a section to update. Save your edits before switching pages.</p>
       {Object.entries(groups).map(([heading, links]) => (
         <section key={heading} style={{ margin: "24px 0" }}>
