@@ -230,3 +230,7 @@ export const uploadDocumentToCloudinary = (file, onProgress, folder = 'press-kit
 
 export const replaceLetterhead = (file,password) =>
   request('/api/letterhead',{method:'POST',body:JSON.stringify({file,password})});
+
+export const getPartnerSpotlight = () => request('/api/sponsors?spotlight=1');
+export const savePartnerSpotlight = (entry) => request('/api/sponsors?spotlight=1', { method: 'PUT', body: JSON.stringify(entry) });
+export const removePartnerSpotlight = (date) => request('/api/sponsors?spotlight=1', { method: 'DELETE', body: JSON.stringify({ date }) });

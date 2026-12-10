@@ -1,6 +1,7 @@
 const { fetchWorkbook, getSheetRows, SHEET_ID } = require('./_lib/sheet');
 const { getSheetsClient, getTabId } = require('./_lib/sheetsClient');
 const { deleteByUrl } = require('./_lib/cloudinary');
+const { handleSpotlight } = require('./_lib/partnerSpotlight');
 const { requireAdmin } = require('./_lib/auth');
 
 const SHEET_NAME = 'Sponsors';
@@ -20,6 +21,9 @@ function validateStatus(status) {
 module.exports = async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
   try {
+    if (req.query?.spotlight === '1') {
+      return await handleSpotlight(req, res, req.method === 'GET' ? null : getSheetsClient(), await fetchWorkbook());
+    }
     if (req.method === 'GET') {
       const workbook = await fetchWorkbook();
       const rows = getSheetRows(workbook, SHEET_NAME);

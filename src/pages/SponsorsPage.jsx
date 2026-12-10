@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import PartnerSpotlight from '../components/PartnerSpotlight';
 import Modal from '../components/Modal';
 import {
   getSponsors,
@@ -160,6 +161,8 @@ export default function SponsorsPage() {
       </div>
 
       {error && <div className="banner-error">{error}</div>}
+
+      <PartnerSpotlight sponsors={sponsors} />
 
       <div className="card">
         {loading ? (
