@@ -14,6 +14,8 @@ const COLUMNS = [
   'Finished Position',
   'Status',
   'logo',
+  'Draw Details',
+  'Draw URL',
 ];
 const STATUSES = ['upcoming', 'completed'];
 const LOGO_COL = 'I'; // 9th column, matches COLUMNS order above
@@ -49,7 +51,7 @@ module.exports = async function handler(req, res) {
       const sheets = getSheetsClient();
       await sheets.spreadsheets.values.append({
         spreadsheetId: SHEET_ID,
-        range: `${SHEET_NAME}!A:I`,
+        range: `${SHEET_NAME}!A:K`,
         // RAW stores both dates exactly as given (plain text) instead of
         // letting Sheets auto-parse them, which round-trips through the
         // spreadsheet's locale and can shift the date by a day.
@@ -72,7 +74,7 @@ module.exports = async function handler(req, res) {
       // exist — no before/after diffing needed here.
       await sheets.spreadsheets.values.update({
         spreadsheetId: SHEET_ID,
-        range: `${SHEET_NAME}!A${row}:I${row}`,
+        range: `${SHEET_NAME}!A${row}:K${row}`,
         valueInputOption: 'RAW',
         requestBody: { values: [rowToValues(req.body)] },
       });
