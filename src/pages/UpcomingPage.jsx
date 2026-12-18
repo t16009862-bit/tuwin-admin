@@ -19,6 +19,8 @@ const EMPTY_FORM = {
   'Finished Position': '',
   Status: '',
   logo: '',
+  'Draw Details': '',
+  'Draw URL': '',
 };
 
 function logoUrls(logo) {
@@ -208,6 +210,14 @@ function UpcomingForm({ initial, onCancel, onSave }) {
           onChange={setField('Finished Position')}
           required={isCompleted}
         />
+      </div>
+      <div className="form-field">
+        <label>Main draw / match details (optional)</label>
+        <textarea rows={5} value={form['Draw Details'] ?? ''} onChange={setField('Draw Details')} placeholder="First match, opponent, time, court, and conditional later rounds" />
+      </div>
+      <div className="form-field">
+        <label>Official draw URL (optional)</label>
+        <input type="url" value={form['Draw URL'] ?? ''} onChange={setField('Draw URL')} placeholder="https://" />
       </div>
       <div className="form-actions">
         <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={saving}>
