@@ -64,7 +64,9 @@
     "JuniorCoaching8Focus": "Individual development plan, progressive technical and tactical work, match preparation and final progress review.",
     "JuniorSparring1Focus": "Guided match play with tactical observations and actionable feedback.",
     "JuniorSparring4Focus": "Conditioned games, point construction, movement under pressure and targeted feedback.",
-    "JuniorSparring8Focus": "Progressive competitive sparring, tactical variations, competition preparation and final match-play review."
+    "JuniorSparring8Focus": "Progressive competitive sparring, tactical variations, competition preparation and final match-play review.",
+    "JuniorSparring4Fee": "37399",
+    "JuniorSparring8Fee": "69399"
   },
   "Recommendations": [
     {
