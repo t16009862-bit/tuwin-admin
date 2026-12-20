@@ -20,7 +20,7 @@ module.exports = async function sections(req, res) {
       throw Error("Unexpected sheet format");
     const data = { ...defaults };
     for (const [key, value] of rows.slice(1))
-      if (Object.hasOwn(defaults, key)) data[key] = JSON.parse(value);
+      if (Object.hasOwn(defaults, key)) data[key] = key === 'Coaching' ? { ...defaults.Coaching, ...JSON.parse(value) } : JSON.parse(value);
     if (req.method === "GET") return res.json(data);
     if (req.method !== "PUT") return res.status(405).end();
     const { section, value, previous } = req.body || {};
@@ -53,8 +53,8 @@ module.exports = async function sections(req, res) {
     if (section === "Coaching" && !fields.every(k =>
       k.endsWith("Fee") || k === "TravelPerDay"
         ? /^\d{1,7}$/.test(value[k]) && Number(value[k]) >= (k === "TravelPerDay" ? 0 : 1)
-        : value[k].trim().length <= 600
-    )) return res.status(400).json({ error: "Coaching rates must be whole LKR amounts; descriptions must be under 600 characters." });
+        : k === 'BankAccountNumber' ? /^\d{6,30}$/.test(value[k].trim()) : value[k].trim().length <= 600
+    )) return res.status(400).json({ error: "Enter whole LKR amounts, a valid account number, and descriptions under 600 characters." });
     if (!exists)
       await sheets.batchUpdate({
         spreadsheetId,
