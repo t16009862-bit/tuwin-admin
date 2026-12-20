@@ -158,12 +158,12 @@ export default function Sections() {
                   )}
                   {items.map((item, i) => (
                     <div key={i} style={{ margin: "16px 0" }}>
-                      {Object.entries(item).map(([field, value]) => (
+                      {Object.entries(item).filter(([field])=>key!=="Coaching"||field!=="TravelPerDay").map(([field, value]) => (
                         <label
                           key={field}
                           style={{ display: "block", marginBottom: 12 }}
                         >
-                          {field.replace("URL", " URL")}
+                          {({HavelocksVenueFee:"Havelocks — per coaching day (LKR)",CRVenueFee:"CR & FC — per coaching day (LKR)",OtherVenueFee:"Other courts — per coaching day (LKR)"})[field]||field.replace("URL", " URL")}
                           <textarea
                             required
                             rows={field === "Description" || field === "Quote" ? 5 : 2}
@@ -238,3 +238,4 @@ export default function Sections() {
     </div>
   );
 }
+

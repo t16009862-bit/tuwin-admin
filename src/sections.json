@@ -44,6 +44,9 @@
     "FoundationFee": "28000",
     "CompleteFee": "52000",
     "TravelPerDay": "600",
+    "HavelocksVenueFee": "0",
+    "CRVenueFee": "300",
+    "OtherVenueFee": "600",
     "FirstServeDescription": "Grip, ready position, rules, scoring, basic strokes and guided rallies.",
     "FoundationDescription": "Straight drives, footwork, T-position recovery, serve and return, and controlled rallies.",
     "CompleteDescription": "Stroke development, movement, shot control, tactics, guided match play and final assessment with feedback.",
@@ -125,3 +128,4 @@
     }
   ]
 }
+

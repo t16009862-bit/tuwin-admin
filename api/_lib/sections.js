@@ -52,7 +52,7 @@ module.exports = async function sections(req, res) {
         });
     if (section === "Coaching" && !fields.every(k =>
       k.endsWith("Fee") || k === "TravelPerDay"
-        ? /^\d{1,7}$/.test(value[k]) && Number(value[k]) >= (k === "TravelPerDay" ? 0 : 1)
+        ? /^\d{1,7}$/.test(value[k]) && Number(value[k]) >= (k === "TravelPerDay" || k.endsWith("VenueFee") ? 0 : 1)
         : k === 'BankAccountNumber' ? /^\d{6,30}$/.test(value[k].trim()) : value[k].trim().length <= 600
     )) return res.status(400).json({ error: "Enter whole LKR amounts, a valid account number, and descriptions under 600 characters." });
     if (!exists)
@@ -78,3 +78,4 @@ module.exports = async function sections(req, res) {
       });
   }
 };
+
