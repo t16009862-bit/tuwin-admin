@@ -50,6 +50,11 @@ module.exports = async function sections(req, res) {
         .json({
           error: "Fill all fields and use HTTPS or local website links.",
         });
+    if (section === "Coaching" && !fields.every(k =>
+      k.endsWith("Fee") || k === "TravelPerDay"
+        ? /^\d{1,7}$/.test(value[k]) && Number(value[k]) >= (k === "TravelPerDay" ? 0 : 1)
+        : value[k].trim().length <= 600
+    )) return res.status(400).json({ error: "Coaching rates must be whole LKR amounts; descriptions must be under 600 characters." });
     if (!exists)
       await sheets.batchUpdate({
         spreadsheetId,
