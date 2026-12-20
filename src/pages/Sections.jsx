@@ -94,7 +94,7 @@ export default function Sections() {
       <h2>Homepage details</h2>
       <p>
         Recognition includes the federation letter and photo. Paste public HTTPS
-        links for replacements. Put the newest podium first.
+        links for replacements. Put the newest podium first. For Recommendations, enter the public letter PDF link, and keep correspondence and identifying details private.
       </p>
       <p
         role="status"
@@ -111,7 +111,7 @@ export default function Sections() {
       </p>
       {draft &&
         Object.keys(defaults).map((key) => {
-          const list = key === "Podiums",
+          const list = key === "Podiums" || key === "Recommendations",
             items = list ? draft[key] : [draft[key]];
           const change = (rows) => {
             setDraft({ ...draft, [key]: list ? rows : rows[0] });
@@ -148,12 +148,12 @@ export default function Sections() {
                       type="button"
                       onClick={() =>
                         change([
-                          { Event: "", Location: "", Result: "" },
+                          Object.fromEntries(Object.keys(defaults[key][0]).map((field) => [field, ""])),
                           ...items,
                         ])
                       }
                     >
-                      Add podium
+                      {key === "Recommendations" ? "Add recommendation" : "Add podium"}
                     </button>
                   )}
                   {items.map((item, i) => (
@@ -166,7 +166,7 @@ export default function Sections() {
                           {field.replace("URL", " URL")}
                           <textarea
                             required
-                            rows={field === "Description" ? 5 : 2}
+                            rows={field === "Description" || field === "Quote" ? 5 : 2}
                             style={{
                               display: "block",
                               width: "100%",

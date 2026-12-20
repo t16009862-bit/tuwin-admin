@@ -30,8 +30,8 @@ module.exports = async function sections(req, res) {
       return res
         .status(409)
         .json({ error: "This section changed. Reload before saving." });
-    const list = section === "Podiums";
-    const fields = Object.keys(list ? defaults.Podiums[0] : defaults[section]);
+    const list = section === "Podiums" || section === "Recommendations";
+    const fields = Object.keys(list ? defaults[section][0] : defaults[section]);
     const items = list ? value : [value];
     if (
       !Array.isArray(items) ||
