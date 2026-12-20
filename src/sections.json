@@ -46,6 +46,10 @@
     "TravelPerDay": "600",
     "FirstServeDescription": "Grip, ready position, rules, scoring, basic strokes and guided rallies.",
     "FoundationDescription": "Straight drives, footwork, T-position recovery, serve and return, and controlled rallies.",
-    "CompleteDescription": "Stroke development, movement, shot control, tactics, guided match play and final assessment with feedback."
+    "CompleteDescription": "Stroke development, movement, shot control, tactics, guided match play and final assessment with feedback.",
+    "BankAccountHolder": "HMTO Nilakshana",
+    "BankName": "Nations Trust Bank",
+    "BankBranch": "Malabe",
+    "BankAccountNumber": "200380093344"
   }
 }
