@@ -66,7 +66,13 @@
     "JuniorSparring4Focus": "Conditioned games, point construction, movement under pressure and targeted feedback.",
     "JuniorSparring8Focus": "Progressive competitive sparring, tactical variations, competition preparation and final match-play review.",
     "JuniorSparring4Fee": "37399",
-    "JuniorSparring8Fee": "69399"
+    "JuniorSparring8Fee": "69399",
+    "StrengthSingleFee": "12000",
+    "StrengthFourFee": "45000",
+    "StrengthEightFee": "95000",
+    "OnlineFourFee": "35000",
+    "OnlineEightFee": "65000",
+    "OnlineTwelveFee": "100000"
   },
   "Recommendations": [
     {
