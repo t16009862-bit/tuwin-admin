@@ -163,7 +163,7 @@ export default function Sections() {
                           key={field}
                           style={{ display: "block", marginBottom: 12 }}
                         >
-                          {({HavelocksVenueFee:"Havelocks — per coaching day (LKR)",CRVenueFee:"CR & FC — per coaching day (LKR)",OtherVenueFee:"Other courts — per coaching day (LKR)"})[field]||field.replace("URL", " URL")}
+                          {({HavelocksVenueFee:"Havelocks — per coaching day (LKR)",CRVenueFee:"CR & FC — per coaching day (LKR)",OtherVenueFee:"Other courts — per coaching day (LKR)",StrengthISSACredential:"ISSA fitness coaching qualification",StrengthSports3DCredential:"Sports 3D coaching qualification",StrengthAntiDopingCredential:"WADA anti-doping education certification",StrengthProfessionalExperience:"Former strength and conditioning coaching roles"})[field]||field.replace("URL", " URL")}
                           <textarea
                             required
                             rows={field === "Description" || field === "Quote" ? 5 : 2}
