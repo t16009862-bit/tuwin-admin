@@ -73,9 +73,9 @@ export const updateProfilePhoto = (url) =>
   request('/api/profile-photo', { method: 'PUT', body: JSON.stringify({ url }) });
 
 // Press kit
-export const getPressKit = () => request('/api/press-kit');
-export const updatePressKit = (url) =>
-  request('/api/press-kit', { method: 'PUT', body: JSON.stringify({ url }) });
+export const getPressKit = (proposal = false) => request(proposal ? '/api/press-kit?proposal=1' : '/api/press-kit');
+export const updatePressKit = (url, proposal = false) =>
+  request(proposal ? '/api/press-kit?proposal=1' : '/api/press-kit', { method: 'PUT', body: JSON.stringify({ url }) });
 
 // Sponsors
 export const getSponsors = () => request('/api/sponsors');
