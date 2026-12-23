@@ -43,6 +43,20 @@
       "Result": "3rd place"
     }
   ],
+  "Squash Pro Shop": {
+    "Racket 1": "Tecnifibre X-TOP 125 V1",
+    "Racket 1 price": "LKR 35,000",
+    "Racket 2": "Tecnifibre X-TOP 125 V2",
+    "Racket 2 price": "LKR 45,000",
+    "Grip 1": "Winged Falcon",
+    "Grip 1 price": "LKR 700 each",
+    "Grip 2": "Karakal",
+    "Grip 2 price": "LKR 1,200 each",
+    "Shoes": "Indoor court shoes",
+    "Shoes price": "Ask for a quote",
+    "Equipment": "Squash equipment & accessories",
+    "Equipment price": "Ask for a quote"
+  },
   "Coaching": {
     "FirstServeFee": "7500",
     "FoundationFee": "28000",
