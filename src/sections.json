@@ -59,7 +59,12 @@
     "Shoes": "Indoor court shoes",
     "Shoes price": "Ask for a quote",
     "Equipment": "Squash equipment & accessories",
-    "Equipment price": "Ask for a quote"
+    "Equipment price": "Ask for a quote",
+    "Racket 1 angle URL": "/shop/topview.webp",
+    "Racket 1 strings URL": "/shop/stringbed.webp",
+    "Racket 1 throat URL": "/shop/throat.webp",
+    "Racket 1 grip URL": "/shop/shaftcrown.webp",
+    "Racket 2 angle URL": "/shop/angle.webp"
   },
   "Coaching": {
     "FirstServeFee": "7500",
