@@ -20,7 +20,7 @@ module.exports = async function sections(req, res) {
       throw Error("Unexpected sheet format");
     const data = { ...defaults };
     for (const [key, value] of rows.slice(1))
-      if (Object.hasOwn(defaults, key)) data[key] = key === 'Coaching' ? { ...defaults.Coaching, ...JSON.parse(value) } : JSON.parse(value);
+      if (Object.hasOwn(defaults, key)) data[key] = ['Coaching', 'Squash Pro Shop'].includes(key) ? { ...defaults[key], ...JSON.parse(value) } : JSON.parse(value);
     if (req.method === "GET") return res.json(data);
     if (req.method !== "PUT") return res.status(405).end();
     const { section, value, previous } = req.body || {};
